@@ -1,0 +1,72 @@
+{
+  "name": "custom-sidebar-extension",
+  "displayName": "Custom Sidebar Extension",
+  "description": "VS Code extension with custom sidebar, terminal tab, and preview features",
+  "version": "1.0.0",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "customSidebarView",
+          "title": "Custom Sidebar",
+          "icon": "resources/icon.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "yetmgetaPanel",
+          "title": "Yetmgeta's Panel",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "customSidebarView": [
+        {
+          "id": "customTreeView",
+          "name": "Custom Tree View"
+        }
+      ],
+      "yetmgetaPanel": [
+        {
+          "id": "yetmgetaPanelView",
+          "name": "Yetmgeta's View"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "customSidebar.openPreview",
+        "title": "Open Preview"
+      },
+      {
+        "command": "customSidebar.showTerminalTab",
+        "title": "Show Custom Terminal Tab"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "build:react": "cd ../kd && npm run build && cd ../extension && mkdir -p media && cp -r ../kd/dist/* media/ && cp ../kd/public/assets/code-graph.json media/assets/",
+    "prebuild": "npm run build:react"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/vscode": "^1.106.1",
+    "typescript": "^5.9.3"
+  }
+}
